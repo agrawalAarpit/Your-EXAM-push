@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Anime Study Type Are You?</title>
+<meta name="claude:search" content="A personality quiz for students. Answer 8 questions and get an anime-style character card with your study type, power stats and a shareable result. Looks like a manga poster with trading-card results. Similar to a which-character-are-you quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff6e5;--fg:#16132e;--panel:#ffffff;--line:#16132e;--pink:#ff3b6b;--cyan:#10b5d6;--yellow:#ffd23f;--dot:rgba(22,19,46,.09);--shadow:#16132e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112b;--fg:#fff6e5;--panel:#221d45;--line:#fff6e5;--cyan:#19d3f3;--dot:rgba(255,246,229,.07);--shadow:#000}}
+:root[data-theme="dark"]{--bg:#14112b;--fg:#fff6e5;--panel:#221d45;--line:#fff6e5;--cyan:#19d3f3;--dot:rgba(255,246,229,.07);--shadow:#000}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:500 17px/1.5 "DM Sans",system-ui,sans-serif;background-image:radial-gradient(var(--dot) 1.5px,transparent 1.6px);background-size:14px 14px}
+main{max-width:620px;margin:0 auto;padding:20px 18px 48px}
+h1,h2,.disp{font-family:"Dela Gothic One","Impact",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn{background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:12px;padding:14px 22px;font-weight:700;font-size:18px;box-shadow:5px 5px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.alt{background:var(--yellow);color:#16132e}
+.panel{background:var(--panel);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--shadow);padding:22px}
+.hero h1{font-size:clamp(40px,11vw,68px);transform:rotate(-2deg);margin:26px 0 8px;text-shadow:4px 4px 0 var(--pink)}
+.hero p{max-width:46ch}
+.hero input{width:100%;padding:14px;border:3px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);font:inherit;margin:6px 0 18px}
+.bar{height:10px;background:var(--dot);border:2px solid var(--line);border-radius:8px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}
+.q{font-family:"Dela Gothic One",sans-serif;font-size:clamp(22px,5.5vw,30px);line-height:1.15;margin:6px 0 18px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:4px 4px 0 var(--shadow);transition:transform .08s,box-shadow .08s,background .15s}
+.opt:hover{background:var(--yellow);color:#16132e}
+.opt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.count{font-weight:700;opacity:.75}
+.card{border:4px solid #16132e;border-radius:18px;box-shadow:7px 7px 0 var(--shadow);overflow:hidden;color:#16132e;background:var(--c1)}
+.card .top{padding:18px 18px 8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:700}
+.card .face{margin:6px 18px;border:3px solid #16132e;border-radius:12px;background:#fff6e5 radial-gradient(#16132e22 1.5px,transparent 1.6px) 0 0/10px 10px;text-align:center;padding:14px 8px}
+.face .em{font-size:84px;line-height:1}
+.card h2{font-size:clamp(28px,8vw,40px);padding:12px 18px 0}
+.card .tag{padding:2px 18px 10px;font-weight:700}
+.stats{background:#fff6e5;border-top:3px solid #16132e;padding:14px 18px 16px;font-weight:700}
+.stat{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.stat b{display:block;height:12px;border:2px solid #16132e;border-radius:7px;background:#fff;overflow:hidden}
+.stat b i{display:block;height:100%;background:var(--c2);width:0;transition:width .8s}
+.foot{background:#16132e;color:#fff6e5;padding:9px 18px;font-size:13px;display:flex;justify-content:space-between}
+.sec{margin-top:26px}
+.sec h3{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#16132e;color:#fff6e5;padding:10px 18px;border-radius:30px;border:2px solid var(--yellow);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="hero">
+  <h1>Which anime study type are you?</h1>
+  <p>Eight quick questions. You get a character card with your power stats. Show it to your friends and see who got the rarest one.</p>
+  <div class="panel">
+    <label for="nm" style="font-weight:700">Name for your card</label>
+    <input id="nm" maxlength="20" placeholder="Your name or nickname" autocomplete="off">
+    <button class="btn" id="go">Start the quiz</button>
+  </div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="count" id="cnt"></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="panel">
+    <div class="q" id="qt"></div>
+    <div class="opts" id="op"></div>
+  </div>
+</section>
+
+<section id="res" hidden>
+  <div class="card" id="card"></div>
+  <div class="row">
+    <button class="btn" id="share">Share my card</button>
+    <button class="btn alt" id="again">Retake quiz</button>
+  </div>
+  <div class="sec panel" id="desc"></div>
+  <div class="sec"><h3>Your match with every type</h3><div id="match"></div></div>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+var T={
+G:{n:"The Iron Grinder",e:"🔥",t:"Never quits. Wins by sheer stamina.",c1:"#ff8a3d",c2:"#ff3b6b",s:[70,98,55,45,60],rare:"Common",d:"You believe effort beats talent, and you prove it every week. While others look for shortcuts, you are already on question 80. Your weakness is burnout, because you push even when your body says stop.",tip:"Schedule rest like a lesson. A 7-hour sleep boosts your memory more than the extra hour of practice.",anime:"Training-arc hero energy"},
+S:{n:"The Master Strategist",e:"♟️",t:"Plans three moves ahead of every exam.",c1:"#7b6cff",c2:"#ffd23f",s:[96,70,60,55,72],rare:"Rare",d:"You study with a map. You know your weak chapters, your marks per topic and the best order to attack the syllabus. Your weakness is over-planning, where the timetable gets prettier than the studying.",tip:"After each plan, start the first task within 5 minutes. Action beats perfect schedules.",anime:"Big-brain mastermind energy"},
+L:{n:"The Lightning Genius",e:"⚡",t:"Sees the shortcut nobody else sees.",c1:"#ffd23f",c2:"#10b5d6",s:[68,40,88,45,98],rare:"Epic",d:"Your brain jumps straight to the clever trick. When you are in the zone, you solve in a minute what takes others ten. Your weakness is consistency, because you wait for inspiration instead of building a routine.",tip:"Pick a daily 45-minute slot, even on boring days. Talent plus routine is unbeatable.",anime:"Prodigy rival energy"},
+M:{n:"The Calm Monk",e:"🧘",t:"Quiet, focused and impossible to rattle.",c1:"#3ddc97",c2:"#16132e",s:[90,75,50,40,58],rare:"Rare",d:"You study in deep silence and your concepts are rock solid. Exam pressure barely touches you. Your weakness is speed, because you like to understand everything before moving on.",tip:"Do one timed practice set each week so your calm becomes calm and fast.",anime:"Quiet powerful awakening energy"},
+C:{n:"The Creative Dreamer",e:"🎨",t:"Learns by drawing, imagining and connecting ideas.",c1:"#ff7fc8",c2:"#10b5d6",s:[55,58,99,60,70],rare:"Legendary",d:"You turn dry chapters into pictures, stories and mind-maps, so you remember what others forget. Your weakness is drifting off into side ideas when the deadline is close.",tip:"Draw a one-page visual summary after every chapter, then do 10 questions from it.",anime:"Free-spirit artist energy"},
+T:{n:"The Squad Captain",e:"🤝",t:"Levels up by lifting the whole team.",c1:"#4db8ff",c2:"#ff3b6b",s:[62,66,65,98,66],rare:"Epic",d:"You learn fastest when you explain things to others, and your friends trust you for it. Teaching is the best revision there is. Your weakness is giving away your own study time.",tip:"Keep two fixed solo hours daily, then teach what you learned in your study group.",anime:"Squad leader energy"}
+};
+var SN=["Focus","Stamina","Creativity","Teamwork","Speed"];
+var Q=[
+["It is 3 days before a big exam. You…",[["Make a strict timetable and follow it","S"],["Study till 2 a.m. every night","G"],["Start a group call to clear doubts","T"],["Trust the last-minute power to kick in","L"]]],
+["Your perfect study spot is…",[["A silent library corner","M"],["My room with lo-fi or anime songs on","C"],["A café with friends","T"],["A desk with a whiteboard full of plans","S"]]],
+["You hit a really hard problem. You…",[["Attack it again and again until it breaks","G"],["Hunt for a clever shortcut","L"],["Draw it and visualise it","C"],["Breathe and split it into small steps","M"]]],
+["Your notes look like…",[["Colourful doodles and mind-maps","C"],["Minimal and perfectly neat","M"],["A formula sheet with tricks","L"],["Shared with the whole class","T"]]],
+["After a bad test score, you…",[["Analyse every mistake and update the plan","S"],["Solve 100 more questions tonight","G"],["Laugh it off and help a friend who did worse","T"],["Go for a walk and reset","M"]]],
+["Your secret weapon is…",[["Never-give-up stamina","G"],["Sudden brilliant ideas","L"],["Imagination","C"],["Seeing the big picture","S"]]],
+["Your favourite kind of anime moment is…",[["The training arc","G"],["The master plan finally coming together","S"],["The whole squad uniting for the final fight","T"],["A quiet, powerful awakening","M"]]],
+["Your friends describe you as…",[["Unstoppable","G"],["A mysterious genius","L"],["The calm one","M"],["The mastermind","S"]]]
+];
+var $=function(i){return document.getElementById(i)};
+var i=0,sc,nm="";
+function show(id){["start","quiz","res"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function reset(){sc={G:0,S:0,L:0,M:0,C:0,T:0};i=0}
+function ask(){
+  var q=Q[i];$("cnt").textContent="Question "+(i+1)+" of "+Q.length;
+  $("pb").style.width=(i/Q.length*100)+"%";$("qt").textContent=q[0];
+  var o=$("op");o.innerHTML="";
+  q[1].forEach(function(a){var b=document.createElement("button");b.className="opt";b.textContent=a[0];
+    b.onclick=function(){sc[a[1]]+=1;i++;i<Q.length?ask():finish()};o.appendChild(b)});
+}
+function best(){var k=Object.keys(sc);k.sort(function(a,b){return sc[b]-sc[a]||(a<b?-1:1)});return k}
+function finish(){
+  var k=best(),w=T[k[0]],who=nm||"You";
+  var power=Math.round(w.s.reduce(function(a,b){return a+b},0)*1.6+sc[k[0]]*40);
+  var st=SN.map(function(s,n){return '<div class="stat"><span>'+s+'</span><b><i data-w="'+w.s[n]+'"></i></b><span>'+w.s[n]+'</span></div>'}).join("");
+  var c=$("card");c.style.setProperty("--c1",w.c1);c.style.setProperty("--c2",w.c2);
+  c.innerHTML='<div class="top"><span>'+esc(who)+'’s study type</span><span>'+w.rare+'</span></div>'+
+  '<div class="face"><div class="em">'+w.e+'</div></div><h2 class="disp">'+w.n+'</h2><div class="tag">'+w.t+'</div>'+
+  '<div class="stats">'+st+'</div><div class="foot"><span>Power level '+power+'</span><span>'+w.anime+'</span></div>';
+  $("desc").innerHTML='<h3>About your type</h3><p>'+w.d+'</p><p><b>Level-up tip:</b> '+w.tip+'</p>';
+  var tot=Q.length;
+  $("match").innerHTML=k.map(function(x){var p=Math.round(sc[x]/tot*100);return '<div class="mrow"><span>'+T[x].e+' '+T[x].n.replace("The ","")+'</span><div class="bar" style="margin:0"><i data-w="'+p+'"></i></div><span>'+p+'%</span></div>'}).join("");
+  $("pb").style.width="100%";show("res");
+  setTimeout(function(){document.querySelectorAll("#res i[data-w]").forEach(function(e){e.style.width=e.dataset.w+"%"})},60);
+  window._r={k:k[0],power:power,who:who};
+}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;setTimeout(function(){t.hidden=true},2200)}
+$("go").onclick=function(){nm=$("nm").value.trim();reset();show("quiz");ask()};
+$("nm").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+$("again").onclick=function(){show("start")};
+$("share").onclick=function(){
+  var r=window._r,w=T[r.k];
+  var txt=r.who+" is "+w.n+" "+w.e+" ("+w.rare+") with power level "+r.power+". Which anime study type are you?";
+  var url=location.href.split("#")[0];
+  if(navigator.share){navigator.share({title:"My anime study type",text:txt,url:url}).catch(function(){})}
+  else{try{navigator.clipboard.writeText(txt+" "+url).then(function(){toast("Copied. Paste it to your friends")},function(){toast("Take a screenshot of your card")})}catch(e){toast("Take a screenshot of your card")}}
+};
+</script>
+</body>
+</html>
